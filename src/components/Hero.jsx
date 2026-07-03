@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Badge from './Badge';
 import Button from './Button';
+import { useProfile } from '../contexts/ProfileContext';
 
 const decisionCandles = [
   { x: 42, open: 238, close: 204, high: 260, low: 188, tone: 'up' },
@@ -235,6 +236,8 @@ const HeroBackgroundDetail = () => (
 );
 
 export default function Hero() {
+  const { openOnboarding } = useProfile();
+
   return (
     <section className="hero-section relative h-[920px] min-h-[920px] overflow-hidden pt-20">
       <div className="hero-background" aria-hidden="true">
@@ -266,7 +269,7 @@ export default function Hero() {
             </p>
 
             <div className="cta-row flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
-              <Button variant="primary" className="hero-cta group rounded-[20px] px-7 py-4 text-base font-bold">
+              <Button variant="primary" className="hero-cta group rounded-[20px] px-7 py-4 text-base font-bold" onClick={openOnboarding}>
                 Build My Trading Profile
                 <svg
                   width="20"

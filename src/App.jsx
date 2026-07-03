@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { ProfileProvider } from './contexts/ProfileContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import WorkflowSection from './components/WorkflowSection';
 import WhyLBESSection from './components/WhyLBESSection';
 import WhoUsesSection from './components/WhoUsesSection';
 import FinalCTASection from './components/FinalCTASection';
+import ProfileOnboarding from './components/ProfileOnboarding';
+import ProfileSuccessTransition from './components/ProfileSuccessTransition';
+import Analyze from './components/Analyze';
 
 const GlobalBackground = () => (
   <div className="fixed inset-0 z-[-1] pointer-events-none overflow-hidden bg-[#05060B]">
@@ -29,7 +33,28 @@ const GlobalBackground = () => (
   </div>
 );
 
-function App() {
+function AppContent() {
+  const [currentPage, setCurrentPage] = useState('home');
+
+  useEffect(() => {
+    const handleRouteChange = () => {
+      setCurrentPage(window.location.hash.slice(1) || 'home');
+    };
+
+    window.addEventListener('hashchange', handleRouteChange);
+    handleRouteChange();
+    return () => window.removeEventListener('hashchange', handleRouteChange);
+  }, []);
+
+  if (currentPage === 'analyze') {
+    return (
+      <>
+        <GlobalBackground />
+        <Analyze />
+      </>
+    );
+  }
+
   return (
     <>
       <GlobalBackground />
@@ -42,6 +67,16 @@ function App() {
         <FinalCTASection />
       </main>
     </>
+  );
+}
+
+function App() {
+  return (
+    <ProfileProvider>
+      <AppContent />
+      <ProfileOnboarding />
+      <ProfileSuccessTransition />
+    </ProfileProvider>
   );
 }
 

@@ -1,7 +1,10 @@
 import React from 'react';
 import Button from './Button';
+import { useProfile } from '../contexts/ProfileContext';
 
 export default function Navbar() {
+  const { openOnboarding } = useProfile();
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-5 bg-[#05060B]/70 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
       <div className="flex items-center gap-2">
@@ -30,7 +33,7 @@ export default function Navbar() {
 
       <div className="flex items-center gap-4">
         <Button variant="text" className="text-sm font-medium hidden sm:block">Log in</Button>
-        <Button variant="primary" className="text-sm py-2 px-5 rounded-md">Build My Profile</Button>
+        <Button variant="primary" className="text-sm py-2 px-5 rounded-md" onClick={openOnboarding}>Build My Profile</Button>
       </div>
     </nav>
   );

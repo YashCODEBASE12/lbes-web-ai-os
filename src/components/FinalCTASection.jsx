@@ -1,5 +1,6 @@
 import React from 'react';
 import Button from './Button';
+import { useProfile } from '../contexts/ProfileContext';
 
 const SparkleIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
@@ -41,6 +42,8 @@ const MountainLandscape = () => (
 );
 
 export default function FinalCTASection() {
+  const { openOnboarding } = useProfile();
+
   return (
     <>
       <section className="relative py-32 overflow-hidden bg-transparent min-h-[600px] flex flex-col justify-center">
@@ -64,7 +67,7 @@ export default function FinalCTASection() {
             Build your profile in less than 2 minutes and let LBES handle the analysis so you can focus on execution.
           </p>
 
-          <Button variant="primary" className="text-base group px-8 py-4 mb-6">
+          <Button variant="primary" className="text-base group px-8 py-4 mb-6" onClick={openOnboarding}>
             Build My Trading Profile
             <svg 
               width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
